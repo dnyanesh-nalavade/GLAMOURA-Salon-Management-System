@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { defaultServicesData } from '../data/servicesData';
+import { getLocalISODate, formatBookingDate } from '../utils/dateUtils';
 
-const SalonContext = createContext();
+export const SalonContext = createContext();
 
 export const SalonProvider = ({ children }) => {
   // Navigation & Role State
@@ -40,7 +41,7 @@ export const SalonProvider = ({ children }) => {
     },
     stylist: { id: 'st-1', name: 'Aisha', role: 'Senior Hair Stylist', rating: 4.9 },
     branch: { id: 'br-1', name: 'Kothrud', distance: '2.1 km' },
-    date: '15 September',
+    date: '',
     timeSlot: '4:30 PM',
     customer: { name: 'Rahul Sharma', phone: '+91 98765 43210', email: 'rahul.s@example.com', gender: 'Male', birthday: '14 Oct' },
     addons: [
@@ -50,7 +51,7 @@ export const SalonProvider = ({ children }) => {
     ],
     coupon: 'SALON20',
     discount: 150,
-    paymentMethod: 'UPI'
+    paymentMethod: ''
   });
 
   const [confirmedBooking, setConfirmedBooking] = useState({
@@ -64,9 +65,11 @@ export const SalonProvider = ({ children }) => {
       { id: 'opt-1-5', name: 'Nourishing Hair Mask', price: 300 }
     ],
     stylist: 'Aisha',
-    date: '15 Sep',
+    date: formatBookingDate(getLocalISODate()),
     time: '4:30 PM',
     branch: 'Kothrud',
+    paymentMethod: 'Cash at Salon',
+    paymentStatus: 'Pay at Salon',
     subtotal: 1650,
     discount: 150,
     gst: 270,
